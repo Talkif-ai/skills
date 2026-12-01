@@ -33,7 +33,6 @@ Known "not yet" facts baked into skills (flip when they ship): no client idempot
 
 ## Checks before committing
 
-```sh
-grep -rniE "backend-rs|catflow|kamailio|nats|redis|postgres|consul|kubernetes|argo|terraform|pipecat|webhook-executor" skills README.md   # must be empty
-```
-plus the endpoint cross-check above.
+Maintainers run the internal-names scan from Talkif's private tooling before merging; the list of names it looks for is kept out of this public repo on purpose. Skills name only public things: Talkif, its API, SDKs, dashboard and docs.
+
+Plus the endpoint cross-check above.
