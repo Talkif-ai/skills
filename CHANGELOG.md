@@ -2,6 +2,16 @@
 
 All notable changes to the Talkif agent skills.
 
+## 2026-12-01
+
+### Added
+- `transfer-calls`: transfer destinations (phone, people in the dashboard, your app) and destination groups by API; member tags, available hours and availability for team routing; team transfer stats; receiving `transfer.offer` webhooks, accepting or declining offers and joining the call audio.
+- `read-call-results`: call follow-ups (`GET /calls/actions`, `PATCH /calls/actions/{actionId}`) and ending a live call (`POST /calls/{callId}/end`).
+
+### Fixed
+- `read-call-results`: SDK 0.4.0 has `listActiveCalls` and `listCallHistory` again (pagers); `listCalls` stays the one-page call list.
+- `make-call`: the refusal list includes `destination_not_allowed`, `destination_country_not_allowed` and `spend_cap_reached`, and points at ending and transferring a live call.
+
 ## 2026-11-13
 
 ### Added
