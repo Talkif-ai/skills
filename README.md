@@ -78,6 +78,7 @@ The agent loads `quickstart` for the sequence and then the skill for each step.
 | [`make-call`](skills/make-call) | place an outbound call; `201` vs `202` queued; admission checks; safe retries |
 | [`handle-inbound-calls`](skills/handle-inbound-calls) | make a number answer: flow connection, unknown callers, why a call is busy |
 | [`create-campaign`](skills/create-campaign) | call a list: import, DNC scrub, concurrency, contact-local windows, lifecycle, analytics |
+| [`transfer-calls`](skills/transfer-calls) | hand live calls to people or your own server: destinations, groups, team tags and hours, accepting transfer offers |
 | [`create-schedule`](skills/create-schedule) | call one contact on a recurrence, in their timezone, with retries |
 | [`manage-phone-numbers`](skills/manage-phone-numbers) | find a number to buy, connect a flow, pin a version, release; bring-your-own-carrier facts |
 | [`manage-contacts`](skills/manage-contacts) | CRM sync: create, update, search by phone, tags, timeline, import/export |

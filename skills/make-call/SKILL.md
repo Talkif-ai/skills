@@ -57,7 +57,7 @@ curl -X POST https://api.talkif.ai/api/v1/calls \
 | `201` | `initiated` | dialing now; `callId`, `status` |
 | `202` | `queued` | account at concurrent-call limit; `queueId`, `position`, `estimatedWaitSeconds`. Placed automatically — **treat as success** |
 
-Refusals (4xx, `code` field): `validation_failed` (not E.164, emergency number — see `errors[]`), `flow_not_published`, `phone_number_not_active` / `phone_number_not_verified` / `phone_number_cannot_initiate_calls`, `insufficient_balance` (402), `contact_on_dnc_list`, `outside_callable_hours`, `concurrent_call_limit_exceeded`, `daily_call_limit_exceeded` (422), `queue_full`, `rate_limit_exceeded` (429). Don't confuse these with the `failureCode` values on a call record (`rate_limit`, `capacity_limit`, `phone_not_active`, `invalid_number`) — those describe a call that was created and then failed.
+Refusals (4xx, `code` field): `validation_failed` (not E.164, emergency number — see `errors[]`), `flow_not_published`, `phone_number_not_active` / `phone_number_not_verified` / `phone_number_cannot_initiate_calls`, `insufficient_balance` (402), `contact_on_dnc_list`, `outside_callable_hours`, `concurrent_call_limit_exceeded`, `daily_call_limit_exceeded`, `destination_not_allowed` (premium-rate / toll-fraud ranges, or high-cost destinations before enough payments), `destination_country_not_allowed` (country not enabled for the account), `spend_cap_reached` (daily or monthly outbound spend cap; `meta.resetsAt`) (422), `queue_full`, `rate_limit_exceeded` (429). Don't confuse these with the `failureCode` values on a call record (`rate_limit`, `capacity_limit`, `phone_not_active`, `invalid_number`) — those describe a call that was created and then failed.
 
 ## Following the call
 
@@ -68,6 +68,8 @@ Poll `GET /calls/{callId}` sparingly, or subscribe to the WebSocket stream — s
 ## Safe retries
 
 There is no idempotency key on call creation. After a **timeout** (not a 4xx), check before re-issuing: `GET /calls?contactId=…&startDate=<a few minutes ago>` (or `phoneNumber=`; SDK: `calls.listCalls({ contactId, startDate })` / `list_calls(contact_id=…, start_date=…)`). A call created since your request → done; nothing → retry. Set the SDK's `maxRetries: 0` for `makeCall` so it doesn't auto-retry a possibly-succeeded POST.
+
+To hang up a live call: `POST /calls/{callId}/end` (`calls.endActiveCall`), idempotent. To hand it to a person instead, see the `transfer-calls` skill.
 
 For a list of people, use the `create-campaign` skill instead of a loop — campaigns pace, retry and skip DNC for you.
 

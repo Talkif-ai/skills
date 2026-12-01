@@ -44,7 +44,7 @@ Per-flow `analysisInstructions` are appended to the analysis prompt ("extract bu
 
 ## Listing and filtering
 
-`GET /calls` — one list for live and finished calls (`status=inprogress` for live). Filters `status, direction, source, phoneNumber, isLead, flowId, contactId, scheduleId, campaignId, providerType, search, startDate, endDate`; `sortBy` (`status | direction | duration | totalCost | startedAt`), `sortDirection`; `limit`/`offset` (starts at 0, at most 100 per page). SDK: `calls.listCalls` / `list_calls` (0.2.0 replaced `getCallHistory` and `getActiveCalls`). Per contact: `GET /contacts/{contactId}/calls` (SDK `contacts.getContactCalls`).
+`GET /calls` — one list for live and finished calls (`status=inprogress` for live). Filters `status, direction, source, phoneNumber, isLead, flowId, contactId, scheduleId, campaignId, providerType, search, startDate, endDate`; `sortBy` (`status | direction | duration | totalCost | startedAt`), `sortDirection`; `limit`/`offset` (starts at 0, at most 100 per page). SDK: `calls.listCalls` / `list_calls`. `GET /calls/active` (`listActiveCalls`, live calls only) and `GET /calls/history` (`listCallHistory`, same as `GET /calls`) exist again since SDK 0.4.0 and are pagers; prefer `listCalls` in new code. Per contact: `GET /contacts/{contactId}/calls` (SDK `contacts.getContactCalls`).
 
 `listCalls` returns **one page** — `calls` plus `meta` (`limit`, `offset`, `total`) — not an auto-pager; page with `offset`:
 ```typescript
@@ -69,6 +69,22 @@ while True:
         break
 ```
 `contacts.getContactCalls` is a pager: `for await` over it fetches every page.
+
+## Follow-ups after a call
+
+After a call the platform can record what a person still has to do ("call back about the refund"). `GET /calls/actions` lists them, most important first; default `status=open`, filters `importance` (`high | normal | low`), `limit`/`offset`; the reply is `actions` + `meta`. Each has `id`, `callId`, `description`, `importance`, `status`, the contact, phone number and flow. Close one with `PATCH /calls/actions/{actionId}` `{ "status": "done" | "dismissed" }`; `"open"` reopens it.
+```typescript
+const { actions } = await client.calls.listCallActions({ importance: "high" });
+await client.calls.updateCallAction({ actionId: actions[0].id, status: "done" });
+```
+```python
+page = client.calls.list_call_actions(importance="high")
+client.calls.update_call_action(page.actions[0].id, status="done")
+```
+
+## Ending a live call
+
+`POST /calls/{callId}/end` (`calls.endActiveCall` / `end_active_call`) hangs up at once. It is idempotent: an already-ended call returns its current state. The returned status can still read in progress for a moment; the final status follows when the carrier confirms.
 
 ## Aggregates
 
