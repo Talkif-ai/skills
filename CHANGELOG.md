@@ -2,6 +2,12 @@
 
 All notable changes to the Talkif agent skills.
 
+## 2026-12-03
+
+### Added
+- `create-flow`: an agent's `collect` list (Structured data): field names, formats, custom patterns and validation.
+- `read-call-results`: `collectedData` on `GET /calls/{callId}/details` — the latest value per field with its `verified` flag.
+
 ## 2026-12-01
 
 ### Added

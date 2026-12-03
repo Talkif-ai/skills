@@ -33,6 +33,20 @@ t = client.calls.get_call_transcript(call_id)
 const cost = await client.billing.getBillingCallCostBreakdown(callId);
 ```
 
+## Structured data
+
+If the flow has a Structured data node (an agent's `collect`, see `create-flow`), `GET /calls/{callId}/details` returns `collectedData`: field name → `{ value, verified, nodeId, collectedAt }`, the latest value per field. `verified` is `true` (passed its check; phone in E.164, email lower-case), `false` (saved as given after two failed checks — review it) or `null` (free text, no check). `collectedAt` is Unix seconds. Removed with the call's content when retention runs.
+
+```typescript
+const details = await client.calls.getCallDetailsFull({ callId });
+for (const [field, v] of Object.entries(details.collectedData ?? {})) console.log(field, v?.value, v?.verified);
+```
+```python
+details = client.calls.get_call_details_full(call_id)
+for field, v in (details.collected_data or {}).items():
+    print(field, v.value if v else None, v.verified if v else None)
+```
+
 ## Insights
 
 If analysis is on (account default, overridable per flow), the record carries `summary`, `sentiment`, `intents`, `topics`, `actionItems`, `outcome`, `callerInfo`. Otherwise, or to re-run with a newer model:
@@ -90,4 +104,4 @@ client.calls.update_call_action(page.actions[0].id, status="done")
 
 `GET /flows/{flowId}/stats` (calls, outcomes, cost per version) · `GET /campaigns/{id}/analytics` · `GET /billing/costs` (totals by category over a period).
 
-Docs: https://docs.talkif.ai/calls/transcripts-and-recordings · https://docs.talkif.ai/account/cost-breakdown
+Docs: https://docs.talkif.ai/calls/transcripts-and-recordings · https://docs.talkif.ai/build/structured-data · https://docs.talkif.ai/account/cost-breakdown

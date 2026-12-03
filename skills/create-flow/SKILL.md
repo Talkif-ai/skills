@@ -61,6 +61,20 @@ const flow = await client.flowTemplates.instantiateTemplate("customer-support", 
 
 Rules the validator enforces at publish: one `main_agent` and it is `initialNode`; `systemPrompt` on the main agent **only**; `agentPrompt` on **every** agent; transition targets exist; agent and function names unique; `stt`/`llm`/`tts` present with models from the current catalogue (`GET /models`); builtin functions are `end_call` only; `http_request` functions reference an existing flow function (see `create-flow-function`). Settings a model doesn't support (e.g. temperature on a reasoning model) are stripped, not rejected.
 
+## Structured data (`collect`)
+
+An agent can fill in named fields while it talks — the builder's **Structured data** node. In the definition it is the agent's `collect` list (at most 20): each item `{ name, description, type?, pattern?, example?, spelled? }`. `name` is the key (`^[a-z][a-z0-9_]{0,39}$`, unique per agent), `description` is what the agent asks for. `type` is `text` (default, no check) | `phone` | `email` | `address` | `date` | `number` | `custom`; `custom` needs `pattern` (RE2, ≤ 300 chars: no look-around or back-references) and may give `example`; `spelled: true` = the caller spells it out.
+
+```json
+"collect": [
+  { "name": "full_name", "description": "Full name" },
+  { "name": "callback_number", "description": "Callback number", "type": "phone" },
+  { "name": "order_number", "description": "Order number", "type": "custom", "pattern": "^ORD-\\d{6}$", "example": "ORD-482913" }
+]
+```
+
+A typed value is read back, checked, and asked for again when it fails; after two failed checks it is saved as given with `verified: false`. Validation refuses a bad name, a duplicate, an unknown `type` or a custom field without a valid pattern. Results: `collectedData` in `read-call-results`. Docs: https://docs.talkif.ai/build/structured-data
+
 `preActions` / `postActions` support `{ "type": "tts_say", "config": { "text": "…" } }` for a fixed spoken line on entering/leaving an agent.
 
 ## Publish, versions, rollback
