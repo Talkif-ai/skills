@@ -2,6 +2,11 @@
 
 All notable changes to the Talkif agent skills.
 
+## 2026-12-20
+
+### Added
+- CI: a check that fails when an internal service name appears in a tracked file.
+
 ## 2026-12-03
 
 ### Added
