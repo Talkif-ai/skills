@@ -17,6 +17,8 @@ Two mistakes account for nearly every failed verification:
 
 Empty body (`GET`, `HEAD`, or `{}` body): the signed payload is `"{t}."` — timestamp, dot, nothing.
 
+The signature covers the timestamp and the body **only**: not the method, URL, path or query values, or other headers. For a function that changes something, declare its arguments as body parameters of a `POST`/`PUT`/`PATCH`/`DELETE`; never act on a path or query value because the signature was valid.
+
 ## Node.js
 
 ```javascript
