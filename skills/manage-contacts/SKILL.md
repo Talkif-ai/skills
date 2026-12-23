@@ -33,6 +33,8 @@ Talkif also **creates or enriches** contacts from calls after analysis (unknown 
 ```
 `name` and `primaryPhone` (E.164) required; up to 10 secondary phones, 50 tags, 5,000-char notes.
 
+On `PUT`, send only what changes: an absent or `null` field stays, a value replaces the stored one (lists and `address` as a whole). `""` clears `email`, `company`, `occupation`, `notes` and `timezone`; `[]` empties a list. `notes` is one text, so to add a line read it first and send the whole text back.
+
 ```typescript
 const c = await client.contacts.createContact({ name, primaryPhone: "+442071234567", tags: ["vip"] });
 await client.contacts.updateContact(c.id, { notes: "Called 12 Sep — wants a quote." });
