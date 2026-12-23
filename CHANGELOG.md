@@ -4,6 +4,10 @@ All notable changes to the Talkif agent skills.
 
 ## 2026-12-23
 
+### Fixed
+- `read-billing`, `api-conventions`: the charge filters are `chargeType`, `startDate` and `endDate`; the snake_case names were ignored.
+- `read-billing`: a call's language model is its own `llm_usage` charge; added `ai_decisions` and `post_transfer_transcription`; a running call has no charge, so no `pending` or `reservation` one.
+
 ### Changed
 - `make-call`: before the account's first payment, calls only go to the country of `fromNumber` (`destination_country_not_allowed`, `meta.reason` = `first_payment_required`).
 

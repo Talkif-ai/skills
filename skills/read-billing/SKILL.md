@@ -24,10 +24,10 @@ Alert threshold: a day of spend at your busiest, above your auto-recharge thresh
 
 ## Charges — the billable events
 
-`GET /billing/charges?charge_type=&status=&start_date=&end_date=&limit=&offset=` · `GET /billing/charges/{chargeId}` (line items, associated entity, status history).
+`GET /billing/charges?chargeType=&status=&startDate=&endDate=&limit=&offset=` · `GET /billing/charges/{chargeId}` (line items, associated entity, status history).
 
-`charge_type`: `call_usage`, `call_analysis`, `voicemail_classification`, `phone_purchase`, `phone_rental`, `recording_storage`, `assistant_usage`, `reservation` (pre-auth hold during a call), `adjustment`.
-`status`: `pending` → `completed` | `failed` | `refunded` | `partially_refunded` | `disputed` | `voided`. A call's charge is `pending` while it runs.
+`chargeType`: `call_usage` (telephony, STT, TTS, infrastructure), `llm_usage` (the call's language model, its own charge), `ai_decisions`, `call_analysis`, `voicemail_classification`, `post_transfer_transcription`, `phone_purchase`, `phone_rental`, `recording_storage`, `assistant_usage`, `adjustment`.
+`status`: `pending` → `completed` | `failed` | `refunded` | `partially_refunded` | `disputed` | `voided`. A call's charges are created when it ends, as `completed`; a running call has none yet.
 
 ## Transactions — the ledger
 

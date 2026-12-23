@@ -6,7 +6,7 @@ description: The rules shared by every Talkif API endpoint — base URL and auth
 # Talkif API conventions
 
 - **Base URL** `https://api.talkif.ai/api/v1`. **Auth** `Authorization: Bearer tif_live_…`; the key implies the account (no account header). `setup-api-key` for scopes.
-- **JSON casing**: camelCase in bodies and responses (`fromNumber`, `endReason`); a few list-endpoint query params are snake_case (`/billing/charges?charge_type=`). Follow the reference per endpoint.
+- **JSON casing**: camelCase in bodies, responses and query parameters (`fromNumber`, `endReason`, `?startDate=`).
 - **IDs** are UUIDs. **Phone numbers** are E.164 (`+15551234567`) everywhere. **Timestamps** are RFC 3339 UTC; wall-clock times (`scheduleTime`, campaign windows) are `HH:MM`.
 - **Pagination**: `limit` + `offset` (starts at **0**); responses carry the items under a resource key (`calls`, `contacts`, `campaigns`, …) plus `meta` with totals. SDK list methods return a **pager** — iterate (`for await` / `for`) and it fetches pages. TTS voices use `page`/`pageSize`/`nextPageToken`.
 - **Success codes**: `200`; `201` on create; **`202` on `POST /calls` means queued — success**.
