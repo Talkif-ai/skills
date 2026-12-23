@@ -2,6 +2,11 @@
 
 All notable changes to the Talkif agent skills.
 
+## 2026-12-23
+
+### Changed
+- `make-call`: before the account's first payment, calls only go to the country of `fromNumber` (`destination_country_not_allowed`, `meta.reason` = `first_payment_required`).
+
 ## 2026-12-20
 
 ### Added
