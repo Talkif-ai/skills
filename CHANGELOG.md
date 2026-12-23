@@ -9,6 +9,7 @@ All notable changes to the Talkif agent skills.
 - `read-billing`: a call's language model is its own `llm_usage` charge; added `ai_decisions` and `post_transfer_transcription`; a running call has no charge, so no `pending` or `reservation` one.
 
 ### Added
+- `create-campaign`: `skipReason` and `lastAttemptAt` on a campaign's contacts.
 - `manage-contacts`: what an update keeps, replaces and clears (`""` and `[]`), and that `notes` is one text that is replaced.
 
 ### Changed

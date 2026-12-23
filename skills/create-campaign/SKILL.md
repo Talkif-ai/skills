@@ -67,7 +67,7 @@ Auto-pause reasons you'll see: `insufficient_balance`, `system_limit`, `provider
 ## 5. Read progress
 
 - `GET /campaigns/{id}` — counts: total, contacted, remaining, not called, active.
-- `GET /campaigns/{id}/contacts` — per-contact `status`: `pending | queued | calling | completed | no_answer | failed | skipped` (derived from the latest call).
+- `GET /campaigns/{id}/contacts` — per-contact `status`: `pending | queued | calling | completed | no_answer | failed | skipped` (derived from the latest call), `skipReason` when skipped (`dnc_list`, `manual`, `daily_number_limit`, `destination_country_not_allowed`, …) and `lastAttemptAt`.
 - `GET /campaigns/{id}/analytics` — outcomes %, attempt distribution, voicemail/human/undetermined, failure causes, duration histogram, cost breakdown, performance.
 - Live: subscribe account-wide in the `realtime-events` skill; every campaign call carries `campaignId` and `campaignContactId`.
 
