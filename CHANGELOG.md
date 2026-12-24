@@ -2,6 +2,11 @@
 
 All notable changes to the Talkif agent skills.
 
+## 2026-12-24
+
+### Fixed
+- `troubleshoot-calls`: `agent_timeout` means the agent did not connect in time. A call the agent ended because the caller stayed silent is `agent_completed`.
+
 ## 2026-12-23
 
 ### Fixed
