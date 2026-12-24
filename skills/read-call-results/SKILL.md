@@ -7,7 +7,7 @@ description: Read what a finished Talkif call produced — the record with statu
 
 ## The record
 
-`GET /calls/{callId}` → `status` (terminal: `completed | busy | noanswer | canceled | failed`), `agentStatus`, `endReason` (`caller_hangup | agent_completed | agent_timeout | agent_error | no_answer | busy | canceled | telephony_error | balance_depleted | reconciled | …`), `failureCode` (on `failed`: `insufficient_balance | capacity_limit | rate_limit | flow_not_published | phone_not_active | no_connected_flow | invalid_number | provider_error | …`), `direction`, `source` (`direct | scheduled | campaign`), `duration`, `contactId`, `campaignId`, `flowId`, timestamps, `isRecorded`, `isAnalyzed`, conversation metrics (time to first response, turns, interrupted turns, function-call count/time, user/bot speech seconds, tokens, TTS characters incl. wasted).
+`GET /calls/{callId}` → `status` (terminal: `completed | busy | noanswer | canceled | failed`), `agentStatus`, `endReason` (`caller_hangup | agent_completed | transferred | max_duration | media_timeout | agent_timeout | agent_unavailable | agent_error | agent_crashed | no_answer | busy | canceled | telephony_error | balance_depleted | reconciled`), `failureCode` (on `failed`: `insufficient_balance | capacity_limit | rate_limit | flow_not_published | phone_not_active | no_connected_flow | invalid_number | provider_error | …`), `direction`, `source` (`direct | scheduled | campaign`), `duration`, `contactId`, `campaignId`, `flowId`, timestamps, `isRecorded`, `isAnalyzed`, conversation metrics (time to first response, turns, interrupted turns, function-call count/time, user/bot speech seconds, tokens, TTS characters incl. wasted).
 
 ```typescript
 const call = await client.calls.getCallDetails(callId);

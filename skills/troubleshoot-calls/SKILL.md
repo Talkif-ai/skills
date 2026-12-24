@@ -30,7 +30,7 @@ description: Diagnose a Talkif call that failed, went wrong, or never happened �
 
 ## `endReason` on completed calls
 
-`caller_hangup` (normal), `agent_completed` (the agent ended it: via end_call, or because the caller stayed silent — read the transcript's last turns, and the silence settings if it hung up too soon), `agent_timeout` (the agent did not connect in time; there was no conversation), `agent_error` / `agent_crashed` / `agent_unavailable` (AI leg failed mid-call — see the last transcript turn and `error` events), `telephony_error`, `no_answer` / `busy` / `canceled`, `balance_depleted` (inbound refused at the balance gate), `reconciled` (a stuck call force-ended by the platform — report if frequent).
+`caller_hangup` (normal), `agent_completed` (the agent ended it: via end_call, or because the caller stayed silent — read the transcript's last turns, and the silence settings if it hung up too soon), `agent_timeout` (the agent did not connect in time; there was no conversation), `agent_error` / `agent_crashed` / `agent_unavailable` (AI leg failed mid-call — see the last transcript turn and `error` events), `transferred` (handed to a person; it ended after that), `max_duration` (the flow's maximum call length — raise it if calls are cut short), `media_timeout` (no audio from the caller for 60 seconds), `telephony_error`, `no_answer` / `busy` / `canceled`, `balance_depleted` (inbound refused at the balance gate, or a running call ended past the debt allowance), `reconciled` (a stuck call force-ended by the platform — report if frequent).
 
 ## Status pairs that mean something
 
